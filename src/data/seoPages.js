@@ -1,4 +1,43 @@
 export const seoPages = {
+  "nessie": {
+  "title": "Nessie: Loch Ness Monster",
+  "metaTitle": "Nessie: The Loch Ness Monster & Where to Look | Nessie AI",
+  "description": "Discover the story of Nessie, the Loch Ness Monster, where to look for her and how to plan your visit to Loch Ness in Scotland.",
+  "h1": "Nessie: the Loch Ness Monster",
+  "intro": "Nessie is the affectionate name for the legendary creature said to inhabit Loch Ness in the Scottish Highlands. Whether you believe the stories or simply love a mystery, the loch is worth exploring.",
+  "sections": [
+    [
+      "The legend of Nessie",
+      "Stories of a creature in the River Ness are associated with the medieval account of Saint Columba. The modern Loch Ness Monster legend gained widespread attention in 1933. No conclusive scientific evidence has established that a monster lives in the loch."
+    ],
+    [
+      "Where to look for Nessie",
+      "Dores Beach offers views along the loch from its northern end. Urquhart Castle overlooks the western shore near Drumnadrochit, while Fort Augustus sits at the southern end. Respect access restrictions and stay clear of unsafe banks."
+    ],
+    [
+      "Explore the story",
+      "Drumnadrochit is home to the Loch Ness Centre, where visitors can learn about the legend and investigations. Boat trips offer a different perspective on the landscape. Check opening times and availability before travelling."
+    ],
+    [
+      "Plan your visit",
+      "Start from Inverness and choose a few stops rather than rushing around the entire loch. Bring waterproof clothing, allow time for narrow roads and check daylight and weather before setting off."
+    ]
+  ],
+  "faqs": [
+    [
+      "Is Nessie real?",
+      "There is no conclusive scientific evidence of a Loch Ness Monster. The legend remains a celebrated part of Scottish culture."
+    ],
+    [
+      "Where does Nessie live?",
+      "According to legend, Nessie lives in Loch Ness, a freshwater loch southwest of Inverness in Scotland."
+    ],
+    [
+      "Can I visit Loch Ness without a car?",
+      "Yes. Bus services and organised tours can help you reach parts of the loch. Check current timetables before travelling."
+    ]
+  ]
+},
   "what-to-do-in-inverness-tomorrow": {
     title: "What to Do in Inverness Tomorrow",
     metaTitle: "What to Do in Inverness Tomorrow | Nessie AI",
