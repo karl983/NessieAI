@@ -1,3 +1,4 @@
+import EditorialGuide from "../components/EditorialGuide";
 import DestinationPage from "../components/DestinationPage";
 import AttractionImageCard from "../components/AttractionImageCard";
 import attractions from "../data/nc500";
@@ -48,6 +49,7 @@ export default function NC500() {
           ))}
         </div>
       </section>
+      <EditorialGuide destination="nc500"/>
       <PageLeadSection
         title="Need help planning the NC500?"
         text="Tell us your trip length, overnight stops and whether you need route or transport help."
