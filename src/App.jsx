@@ -75,7 +75,7 @@ function Layout({ children }) {
         <div>
           <Link to="/how-it-works">How It Works</Link>
           <Link to="/why-nessie">Why Nessie</Link>
-          <Link to="/partners">Partners</Link>
+          <Link to="/partners">Advertise with us</Link>
           <Link to="/faq">FAQ</Link>
         </div>
       </footer>
