@@ -30,7 +30,7 @@ export default function Home() {
             Plan the perfect trip to Inverness, Loch Ness, Isle of Skye and the NC500 with Nessie — your free AI travel guide for the Scottish Highlands. Get honest local tips, restaurant recommendations, hidden gems, day trip routes, live weather and transport advice.
           </p>
         <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:20}}><Link className="btn primary" to="/nessie">Discover the legend of Nessie</Link><Link className="btn ghost" to="/trip-planner">Plan your Highland trip</Link></div>
-        
+        </div>
       </section>
 
       <section className="home-v2-chat-only">
