@@ -1,3 +1,4 @@
+import EditorialGuide from "../components/EditorialGuide";
 import DestinationPage from "../components/DestinationPage";
 import AttractionImageCard from "../components/AttractionImageCard";
 import PageLeadSection from "../components/PageLeadSection";
@@ -58,6 +59,7 @@ export default function LochNess() {
       </section>
 
 
+      <EditorialGuide destination="lochness"/>
       <PageLeadSection
         title="Need help planning Loch Ness?"
         text="Cruises, Urquhart Castle, Dores, Foyers and transport can be hard to combine. Send us your plan."
