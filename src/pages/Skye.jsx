@@ -1,3 +1,4 @@
+import EditorialGuide from "../components/EditorialGuide";
 import DestinationPage from "../components/DestinationPage";
 import AttractionImageCard from "../components/AttractionImageCard";
 import attractions from "../data/skye";
@@ -48,6 +49,7 @@ export default function Skye() {
           ))}
         </div>
       </section>
+      <EditorialGuide destination="skye"/>
       <PageLeadSection
         title="Need help planning Skye?"
         text="Skye is spectacular but easy to overpack. Tell us your dates, base and transport situation."
