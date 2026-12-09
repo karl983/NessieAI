@@ -1,3 +1,4 @@
+import EditorialGuide from "../components/EditorialGuide";
 import DestinationPage from "../components/DestinationPage";
 import AttractionImageCard from "../components/AttractionImageCard";
 import PageLeadSection from "../components/PageLeadSection";
@@ -58,6 +59,7 @@ export default function Inverness() {
       </section>
 
 
+      <EditorialGuide destination="inverness"/>
       <PageLeadSection
         title="Need help planning Inverness?"
         text="Tell us your dates, interests and whether you need transport. Nessie AI can help shape your trip."
