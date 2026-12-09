@@ -32,7 +32,7 @@ export default function ImageDestinationGrid() {
     <div className="image-destination-grid">
       {destinations.map((item) => (
         <Link className="image-destination-card" to={item.link} key={item.title}>
-          <img src={item.image} alt={item.title} />
+          <img src={item.image} alt={item.title + " in the Scottish Highlands"} loading="lazy" decoding="async" />
           <div>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
