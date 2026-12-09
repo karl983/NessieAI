@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import SponsoredAds from "./components/SponsoredAds";
 import ScrollToTop from "./components/ScrollToTop";
 import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
@@ -34,6 +35,8 @@ function AnalyticsNavigation() {
 }
 
 function Layout({ children }) {
+  const {pathname}=useLocation();
+  const adPlacement=pathname==="/"?"home":["/inverness","/loch-ness","/skye","/nc500","/explore"].includes(pathname)?"guides":null;
   return (
     <div className="app-shell">
       <header className="nav-bar">
@@ -60,6 +63,7 @@ function Layout({ children }) {
       </header>
 
       {children}
+      {adPlacement && <SponsoredAds placement={adPlacement}/>}
 
 
       <div className="mobile-sticky-cta">
