@@ -25,11 +25,12 @@ export default function Home() {
       <section className="clean-hero home-v2-hero">
         <div className="clean-hero-content">
           <span className="kicker">Inverness · Loch Ness · Skye · NC500</span>
-          <h1>Your Complete Guide to Inverness, Loch Ness, Skye, the NC500 and the Scottish Highlands.</h1>
+          <h1>Meet Nessie. Explore the Scottish Highlands.</h1>
           <p>
             Plan the perfect trip to Inverness, Loch Ness, Isle of Skye and the NC500 with Nessie — your free AI travel guide for the Scottish Highlands. Get honest local tips, restaurant recommendations, hidden gems, day trip routes, live weather and transport advice.
           </p>
-        </div>
+        <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:20}}><Link className="btn primary" to="/nessie">Discover the legend of Nessie</Link><Link className="btn ghost" to="/trip-planner">Plan your Highland trip</Link></div>
+        
       </section>
 
       <section className="home-v2-chat-only">
@@ -42,7 +43,7 @@ export default function Home() {
         <ImageDestinationGrid />
       </section>
 
-      <p className="last-updated">Last updated: June 2026</p>
+      <section className="clean-destinations" style={{padding:"24px 16px"}}><h2>Plan your Highland adventure</h2><p>Explore practical guides before you travel.</p><div style={{display:"grid",gap:12}}>{[["/nessie","Nessie and the Loch Ness Monster"],["/loch-ness-day-trip","Loch Ness day trip from Inverness"],["/inverness-restaurants","Where to eat in Inverness"],["/skye-from-inverness","Isle of Skye day trip"],["/nc500-from-inverness","NC500 route planning"],["/what-to-do-in-inverness-tomorrow","Things to do in Inverness"]].map(([url,label])=><Link key={url} to={url}>{label}</Link>)}</div></section>
     </main>
   );
 }
