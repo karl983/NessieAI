@@ -1,5 +1,6 @@
+import { useEffect, useRef } from "react";
 import ScrollToTop from "./components/ScrollToTop";
-import { BrowserRouter, Routes, Route, Link, NavLink } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Inverness from "./pages/Inverness";
 import LochNess from "./pages/LochNess";
@@ -20,6 +21,17 @@ import TripPlanner from "./pages/TripPlanner";
 import PlanMyTrip from "./pages/PlanMyTrip";
 import PlaceDetail from "./pages/PlaceDetail";
 import SEOLandingPage from "./pages/SEOLandingPage";
+
+function AnalyticsNavigation() {
+  const { pathname } = useLocation();
+  const previous = useRef(pathname);
+  useEffect(() => {
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+    window.nessieTrack?.("page_view", { page_location: window.location.origin + pathname });
+  }, [pathname]);
+  return null;
+}
 
 function Layout({ children }) {
   return (
@@ -77,6 +89,7 @@ function Layout({ children }) {
           <Link to="/why-nessie">Why Nessie</Link>
           <Link to="/partners">Advertise with us</Link>
           <Link to="/faq">FAQ</Link>
+          <button type="button" onClick={() => window.nessiePrivacySettings?.()}>Analytics preferences</button>
         </div>
       </footer>
     </div>
@@ -87,6 +100,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <AnalyticsNavigation />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
