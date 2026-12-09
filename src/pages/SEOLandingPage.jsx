@@ -10,6 +10,7 @@ export default function SEOLandingPage() {
   if (!page) {
     return (
       <main className="seo-page">
+        <SEO title="Page not found | Nessie AI" description="This page could not be found." noindex />
         <h1>Page not found</h1>
         <Link to="/">Back to Nessie AI</Link>
       </main>
