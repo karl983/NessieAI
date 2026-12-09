@@ -8,20 +8,42 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
     <title>Nessie AI — Your AI Guide to Inverness, Loch Ness & the Scottish Highlands</title>
     <meta name="description" content="Plan Inverness, Loch Ness, Isle of Skye, NC500 and Scottish Highlands trips with Nessie AI." />
-      <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xbnxheiljn");
-    </script>
-      <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-94B934E43M"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-94B934E43M');
+      (function () {
+        var key = "nessie-analytics-choice";
+        var started = false;
+        window.nessieTrack = function(name, params) {
+          if (started && typeof window.gtag === "function") window.gtag("event", name, params || {});
+        };
+        function enable() {
+          if (started) return;
+          started = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){ window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", "G-94B934E43M", {send_page_view:false});
+          window.gtag("event","page_view",{page_location:location.origin+location.pathname});
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-94B934E43M";
+          document.head.appendChild(s);
+        }
+        function read(){try{return localStorage.getItem(key);}catch(e){return null;}}
+        function choose(value){try{localStorage.setItem(key,value);}catch(e){} if(value==="yes")enable();else if(started)location.reload();}
+        function show(){
+          if(document.getElementById("nessie-consent"))return;
+          var panel=document.createElement("section");
+          panel.id="nessie-consent";
+          panel.setAttribute("aria-label","Analytics preferences");
+          panel.style.cssText="position:fixed;bottom:76px;left:12px;right:12px;max-width:520px;margin:auto;z-index:9999;background:#fff;color:#172033;padding:16px;border:1px solid #ddd;border-radius:12px;box-shadow:0 4px 24px #0003;font:14px/1.5 system-ui";
+          var text=document.createElement("p");text.textContent="Allow optional Google Analytics cookies to help us understand how Nessie AI is used? You can decline and still use the site.";panel.appendChild(text);
+          [["Accept analytics","yes"],["Decline","no"]].forEach(function(pair){var b=document.createElement("button");b.type="button";b.textContent=pair[0];b.style.cssText="margin:4px;padding:8px 12px;border:1px solid #34445a;border-radius:6px;background:#fff;color:#172033;cursor:pointer";b.onclick=function(){panel.remove();choose(pair[1]);};panel.appendChild(b);});
+          document.body.appendChild(panel);
+        }
+        window.nessiePrivacySettings=show;
+        if(read()==="yes")enable();
+        document.addEventListener("DOMContentLoaded",function(){if(!read())show();});
+      })();
     </script>
   
     <meta name="description" content="Plan the perfect Highland trip with Nessie — your free AI travel guide for Inverness, Loch Ness, Isle of Skye and the NC500. Local tips, restaurants, day trips, hidden gems, live weather and transport advice.">
