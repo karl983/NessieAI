@@ -24,14 +24,14 @@ function setLink(rel, href) {
   tag.setAttribute("href", href);
 }
 
-export default function SEO({ title, description, schema }) {
+export default function SEO({ title, description, schema, noindex = false }) {
   useEffect(() => {
     const url = `${SITE}${window.location.pathname}`;
 
     document.title = title || "Nessie AI | Scottish Highlands Travel Guide";
 
     setMeta("description", description);
-    setMeta("robots", "index, follow");
+    setMeta("robots", noindex ? "noindex, follow" : "index, follow");
 
     setLink("canonical", url);
 
@@ -75,7 +75,7 @@ export default function SEO({ title, description, schema }) {
     script.type = "application/ld+json";
     script.textContent = JSON.stringify(baseSchema);
     document.head.appendChild(script);
-  }, [title, description, schema]);
+  }, [title, description, schema, noindex]);
 
   return null;
 }
