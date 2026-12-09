@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import SponsoredAds from "./components/SponsoredAds";
 import ScrollToTop from "./components/ScrollToTop";
 import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
+import NessieWorld from "./pages/NessieWorld";
 import Home from "./pages/Home";
 import Inverness from "./pages/Inverness";
 import LochNess from "./pages/LochNess";
@@ -47,7 +48,7 @@ function Layout({ children }) {
 
         <div className="mobile-header-actions">
           <Link to="/trip-planner">Plan Trip</Link>
-          <Link to="/transport">Transport</Link>
+          <Link to="/world">Nessie World</Link>
         </div>
 
         <nav>
@@ -57,7 +58,7 @@ function Layout({ children }) {
           <NavLink to="/loch-ness">Loch Ness</NavLink>
           <NavLink to="/skye">Skye</NavLink>
           <NavLink to="/nc500">NC500</NavLink>
-          <NavLink to="/transport">Transport</NavLink>
+          <NavLink to="/world">Nessie World</NavLink>
           <NavLink className="nav-cta" to="/plan-my-trip">Plan My Trip</NavLink>
         </nav>
       </header>
@@ -89,6 +90,7 @@ function Layout({ children }) {
         </div>
 
         <div>
+          <Link to="/world">Nessie World</Link>
           <Link to="/how-it-works">How It Works</Link>
           <Link to="/why-nessie">Why Nessie</Link>
           <Link to="/partners">Advertise with us</Link>
@@ -108,6 +110,8 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/world" element={<NessieWorld key="world"/>} />
+          <Route path="/world/:product" element={<NessieWorld/>} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/explore/:category" element={<ExploreGuide />} />
           <Route path="/trip-planner" element={<TripPlanner />} />
