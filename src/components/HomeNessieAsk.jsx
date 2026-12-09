@@ -38,6 +38,7 @@ export default function HomeNessieAsk() {
     const cleanQuestion = question.trim();
     if (!cleanQuestion || loading) return;
 
+    window.nessieTrack?.("nessie_question_submitted");
     const nextMessages = [...messages, { role: "user", content: cleanQuestion }];
 
     setQuestion("");
@@ -57,6 +58,7 @@ export default function HomeNessieAsk() {
       const data = text ? JSON.parse(text) : {};
 
       if (!res.ok) throw new Error(data.error || `Request failed with status ${res.status}`);
+      window.nessieTrack?.("nessie_answer_received");
 
       setMessages([
         ...nextMessages,
@@ -71,6 +73,7 @@ export default function HomeNessieAsk() {
       ]);
     } catch (err) {
       console.error(err);
+      window.nessieTrack?.("nessie_answer_failed");
       setMessages([
         ...nextMessages,
         { role: "assistant", content: "Nessie had a wobble. Try again in a moment." }
@@ -113,7 +116,7 @@ export default function HomeNessieAsk() {
                 {message.partnerCtas?.length > 0 && (
                   <div className="ask-nessie-partner-cards">
                     {message.partnerCtas.slice(0, 2).map((partner) => (
-                      <a key={partner.id} href={partner.cta_url} className="ask-nessie-partner-card">
+                      <a key={partner.id} href={partner.cta_url} className="ask-nessie-partner-card" onClick={() => window.nessieTrack?.("partner_click")}>
                         <strong>{partner.name}</strong>
                         <span>{partner.offer}</span>
                         <em>{partner.cta_label}</em>
